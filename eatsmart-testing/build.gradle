@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+}
+
+group = 'com.eatsmart'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Selenium for UI automation (Practical 05)
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+}
+
+// Unit tests (JUnit) — business logic only. Selenium is excluded so that
+// JaCoCo coverage reflects the business-logic modules under test.
+test {
+    useJUnitPlatform {
+        excludeTags 'selenium'
+    }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        html.required = true
+        xml.required = true
+        csv.required = true
+    }
+}
+
+// Separate task for Selenium automation (needs the web page served locally).
+tasks.register('seleniumTest', Test) {
+    description = 'Runs Selenium UI automation tests (requires local web server on :8000).'
+    group = 'verification'
+    useJUnitPlatform {
+        includeTags 'selenium'
+    }
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}

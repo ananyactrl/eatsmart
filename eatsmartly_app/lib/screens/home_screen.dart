@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'meal_planner_screen.dart';
-import 'scanner_screen.dart';
-import 'search_screen.dart';
-import '../services/auth_service.dart';
+import 'home_pages.dart';
 import '../theme.dart';
 
 class HomeScreen extends StatefulWidget {

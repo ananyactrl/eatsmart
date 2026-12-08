@@ -44,6 +44,10 @@ class HealthProfile {
     if (age == null || gender == null || weightKg == null || heightCm == null) {
       return null;
     }
+    // Guard against invalid body metrics (e.g. 0 or negative values entered).
+    if (age! <= 0 || weightKg! <= 0 || heightCm! <= 0) {
+      return null;
+    }
 
     double bmr;
     if (gender == 'male') {
@@ -149,6 +153,30 @@ class HealthProfile {
     double proteinCalories = targetProteinG! * 4;
     double fatCalories = targetFatG! * 9;
     targetCarbsG = (targetCalories! - proteinCalories - fatCalories) / 4;
+    // Fix: an aggressive protein target on low calories could yield negative
+    // carbs. Clamp at zero so the UI never shows a negative macro.
+    if (targetCarbsG! < 0) {
+      targetCarbsG = 0;
+    }
+  }
+
+  // Body Mass Index = weight(kg) / height(m)^2, rounded to 1 decimal.
+  double? calculateBMI() {
+    if (weightKg == null || heightCm == null) return null;
+    if (weightKg! <= 0 || heightCm! <= 0) return null;
+    final heightM = heightCm! / 100.0;
+    final bmi = weightKg! / (heightM * heightM);
+    return (bmi * 10).round() / 10.0;
+  }
+
+  // WHO weight category for the current BMI.
+  String? bmiCategory() {
+    final bmi = calculateBMI();
+    if (bmi == null) return null;
+    if (bmi < 18.5) return 'Underweight';
+    if (bmi < 25.0) return 'Normal';
+    if (bmi < 30.0) return 'Overweight';
+    return 'Obese';
   }
 
   Map<String, dynamic> toJson() {
