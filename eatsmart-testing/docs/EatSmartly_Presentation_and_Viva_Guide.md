@@ -11,6 +11,17 @@ You have **no prior idea of this subject** — that's fine. This guide tells you
 
 ---
 
+## PART 0 — Before the exam (do these ONCE)
+
+- [x] **Names are filled in** — Ananya Singh (202301100050) & Amisha Singh (202301100041), guide Prof. Shweta Rane, MIT Academy of Engineering, Alandi, Pune, Software Testing Lab (2310411L). *Just double-check the spelling/roll digits on the cover once.*
+- [ ] **Print the report** (`EatSmartly_SoftwareTesting_Report.docx`) if a hard copy is required.
+- [ ] **One practice run** of `gradle test jacocoTestReport` and `gradle seleniumTest` so everything is downloaded/cached and fast on the day.
+- [ ] **Log into the app once** on the phone/emulator and stay logged in (login needs internet; after that the Nutrition demo works offline).
+
+**What you actually submit / show:** the **PPT**, the **report** (printed if asked), and the **live test suite** (run it if the examiner asks). This guide is your study sheet — you don't submit it.
+
+---
+
 ## PART A — What "Software Testing" is (say this if asked "what is your subject about?")
 
 > "Software testing is the process of checking that software works correctly and finding bugs *before* real users do. In this practical we applied standard testing techniques — manual testing, unit testing, code-coverage measurement and automation testing — to our own project, EatSmartly."

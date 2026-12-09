@@ -50,12 +50,10 @@ PROGRAM = "Final Year B.Tech — Computer Engineering"
 DEPT = "Department of Computer Engineering"
 COLLEGE = "MIT Academy of Engineering, Alandi, Pune"
 AY = "Academic Year 2026–2027"
-GUIDE = "[ Guide Name ]"
+GUIDE = "Prof. Shweta Rane"
 TEAM = [
-    ("[ Team Member 1 ]", "[ Roll No. ]"),
-    ("[ Team Member 2 ]", "[ Roll No. ]"),
-    ("[ Team Member 3 ]", "[ Roll No. ]"),
-    ("[ Team Member 4 ]", "[ Roll No. ]"),
+    ("Ananya Singh", "202301100050"),
+    ("Amisha Singh", "202301100041"),
 ]
 
 MANUAL_CASES = [
