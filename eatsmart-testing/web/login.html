@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EatSmartly — Sign in</title>
   <style>
-    :root { --green:#1f9d55; --green-d:#177a42; --ink:#1b2b22; --muted:#6b7b72; --line:#e3ece7; --bg:#f4f8f5; --err:#c0392b; }
+    :root { --green:#e27575; --green-d:#cf6565; --coral:#eca6a4; --ink:#2a1a1a; --muted:#8a6a6a; --line:#f0d8db; --bg:#fff8f0; --err:#c0392b; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: "Segoe UI", Roboto, system-ui, sans-serif; background:var(--bg); color:var(--ink);
            min-height:100vh; display:flex; align-items:center; justify-content:center; }
     .card { background:#fff; width:380px; max-width:92vw; border:1px solid var(--line); border-radius:16px;
-            box-shadow:0 12px 40px rgba(31,157,85,.08); padding:28px 26px 30px; }
+            box-shadow:0 12px 40px rgba(226,117,117,.14); padding:28px 26px 30px; }
     .brand { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
     .brand .dot { width:26px; height:26px; border-radius:8px; background:var(--green); display:inline-block; }
     .brand h1 { font-size:20px; margin:0; letter-spacing:-.3px; }
@@ -22,9 +22,10 @@
     label { display:block; font-size:12.5px; font-weight:600; margin:14px 0 6px; }
     input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:14px; outline:none; }
     input:focus { border-color:var(--green); }
-    .btn { width:100%; margin-top:22px; padding:12px; border:0; border-radius:10px; background:var(--green);
+    .btn { width:100%; margin-top:22px; padding:12px; border:0; border-radius:10px;
+           background:linear-gradient(135deg,var(--green),var(--coral));
            color:#fff; font-size:15px; font-weight:600; cursor:pointer; }
-    .btn:hover { background:var(--green-d); }
+    .btn:hover { filter:brightness(.95); }
     .msg { margin-top:16px; font-size:13px; min-height:18px; }
     .msg.error { color:var(--err); }
     .msg.success { color:var(--green-d); font-weight:600; }
